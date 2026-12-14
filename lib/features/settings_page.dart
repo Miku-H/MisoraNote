@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:misora_note/constants.dart';
+import 'package:misora_note/core/network/proxy.dart';
 import 'package:misora_note/core/utils/util.dart';
 import 'package:misora_note/features/component/custom_dialog.dart';
 import 'package:misora_note/features/component/drop_drown.dart';
+import 'package:misora_note/features/component/proxy_settings_dialog.dart';
 import 'package:misora_note/features/component/update/app_check_update.dart';
 import 'package:misora_note/features/component/update/database_update.dart';
 import 'package:misora_note/features/component/image.dart';
@@ -343,6 +345,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final useOldVersion = ref.watch(useOldVersionProvider);
     final themeMode = ref.watch(themeModeProvider);
     final themeSeedColor = ref.watch(themeSeedColorProvider);
+    final proxyConfig = ref.watch(proxyConfigProvider);
     if (packageInfo.isLoading ||
         language.isLoading ||
         area.isLoading ||
@@ -351,7 +354,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         useOldVersion.isLoading ||
         themeMode.isLoading ||
         themeSeedColor.isLoading ||
-        appAutoUpdate.isLoading) {
+        appAutoUpdate.isLoading ||
+        proxyConfig.isLoading) {
       return Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final info = packageInfo.value;
@@ -451,6 +455,40 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 value: appAutoUpdate.value!,
                 onChanged: (bool newValue) {
                   ref.read(appAutoUpdateProvider.notifier).set(newValue);
+                },
+              ),
+            ],
+          ),
+
+          SizedBox(height: 16),
+
+          SubSettingsPage(
+            title: t.network_settings,
+            children: [
+              ListTile(
+                title: Text(
+                  t.proxy,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                subtitle: Text(
+                  proxyConfig.value?.enabled == true
+                      ? '${t.proxy_enabled}: ${proxyConfig.value!.address}'
+                      : t.proxy_disabled,
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async {
+                  final result = await showDialog<ProxyConfig>(
+                    context: context,
+                    builder: (context) => ProxySettingsDialog(
+                      initial: proxyConfig.value ?? const ProxyConfig(),
+                    ),
+                  );
+                  if (result == null) return;
+                  await ref.read(proxyConfigProvider.notifier).set(result);
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(t.proxy_saved)),
+                  );
                 },
               ),
             ],

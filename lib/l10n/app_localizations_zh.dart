@@ -255,6 +255,51 @@ class AppLocalizationsZh extends AppLocalizations {
   String get restore_settings_success => '已恢复默认设置';
 
   @override
+  String get network_settings => '网络';
+
+  @override
+  String get proxy => '代理';
+
+  @override
+  String get proxy_settings => '代理设置';
+
+  @override
+  String get proxy_enable => '启用代理';
+
+  @override
+  String get proxy_enabled => '已启用';
+
+  @override
+  String get proxy_disabled => '未启用';
+
+  @override
+  String get proxy_host => '服务器地址';
+
+  @override
+  String get proxy_host_hint => 'IP 或主机名，例如 127.0.0.1';
+
+  @override
+  String get proxy_port => '端口';
+
+  @override
+  String get proxy_port_hint => '例如 7890';
+
+  @override
+  String get proxy_username => '用户名（可选）';
+
+  @override
+  String get proxy_password => '密码（可选）';
+
+  @override
+  String get proxy_host_required => '请输入服务器地址';
+
+  @override
+  String get proxy_port_invalid => '端口必须是 1-65535 之间的数字';
+
+  @override
+  String get proxy_saved => '代理设置已保存';
+
+  @override
   String skill_cooltime(String arg1) {
     return '冷却时间：$arg1秒';
   }

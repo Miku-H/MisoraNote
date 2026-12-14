@@ -562,6 +562,96 @@ abstract class AppLocalizations {
   /// **'已恢复默认设置'**
   String get restore_settings_success;
 
+  /// No description provided for @network_settings.
+  ///
+  /// In zh, this message translates to:
+  /// **'网络'**
+  String get network_settings;
+
+  /// No description provided for @proxy.
+  ///
+  /// In zh, this message translates to:
+  /// **'代理'**
+  String get proxy;
+
+  /// No description provided for @proxy_settings.
+  ///
+  /// In zh, this message translates to:
+  /// **'代理设置'**
+  String get proxy_settings;
+
+  /// No description provided for @proxy_enable.
+  ///
+  /// In zh, this message translates to:
+  /// **'启用代理'**
+  String get proxy_enable;
+
+  /// No description provided for @proxy_enabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已启用'**
+  String get proxy_enabled;
+
+  /// No description provided for @proxy_disabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'未启用'**
+  String get proxy_disabled;
+
+  /// No description provided for @proxy_host.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器地址'**
+  String get proxy_host;
+
+  /// No description provided for @proxy_host_hint.
+  ///
+  /// In zh, this message translates to:
+  /// **'IP 或主机名，例如 127.0.0.1'**
+  String get proxy_host_hint;
+
+  /// No description provided for @proxy_port.
+  ///
+  /// In zh, this message translates to:
+  /// **'端口'**
+  String get proxy_port;
+
+  /// No description provided for @proxy_port_hint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如 7890'**
+  String get proxy_port_hint;
+
+  /// No description provided for @proxy_username.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名（可选）'**
+  String get proxy_username;
+
+  /// No description provided for @proxy_password.
+  ///
+  /// In zh, this message translates to:
+  /// **'密码（可选）'**
+  String get proxy_password;
+
+  /// No description provided for @proxy_host_required.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入服务器地址'**
+  String get proxy_host_required;
+
+  /// No description provided for @proxy_port_invalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'端口必须是 1-65535 之间的数字'**
+  String get proxy_port_invalid;
+
+  /// No description provided for @proxy_saved.
+  ///
+  /// In zh, this message translates to:
+  /// **'代理设置已保存'**
+  String get proxy_saved;
+
   /// No description provided for @skill_cooltime.
   ///
   /// In zh, this message translates to:

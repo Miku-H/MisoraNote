@@ -1,5 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:misora_note/constants.dart';
+import 'package:misora_note/core/network/proxy.dart';
 
 enum PrefsKeys {
   themeMode('theme_mode', 0),
@@ -8,7 +9,12 @@ enum PrefsKeys {
   databaseArea('database_area', Area.cn),
   autoUpdate('auto_update', true),
   useOldVersion('use_old_version', false),
-  appAutoUpdate('app_auto_update', true);
+  appAutoUpdate('app_auto_update', true),
+  proxyEnabled('proxy_enabled', false),
+  proxyHost('proxy_host', ''),
+  proxyPort('proxy_port', ProxyConfig.defaultPort),
+  proxyUsername('proxy_username', ''),
+  proxyPassword('proxy_password', '');
 
   final String key;
   final Object defaultValue;
@@ -50,6 +56,37 @@ class Prefs {
     final p = await _i;
     return p.getBool(PrefsKeys.appAutoUpdate.key) ??
         PrefsKeys.appAutoUpdate.defaultValue as bool;
+  }
+
+  // 代理设置
+  static Future<void> setProxyConfig(ProxyConfig config) async {
+    final p = await _i;
+    await p.setBool(PrefsKeys.proxyEnabled.key, config.enabled);
+    await p.setString(PrefsKeys.proxyHost.key, config.host);
+    await p.setInt(PrefsKeys.proxyPort.key, config.port);
+    await p.setString(PrefsKeys.proxyUsername.key, config.username);
+    await p.setString(PrefsKeys.proxyPassword.key, config.password);
+  }
+
+  static Future<ProxyConfig> proxyConfig() async {
+    final p = await _i;
+    return ProxyConfig(
+      enabled:
+          p.getBool(PrefsKeys.proxyEnabled.key) ??
+          PrefsKeys.proxyEnabled.defaultValue as bool,
+      host:
+          p.getString(PrefsKeys.proxyHost.key) ??
+          PrefsKeys.proxyHost.defaultValue as String,
+      port:
+          p.getInt(PrefsKeys.proxyPort.key) ??
+          PrefsKeys.proxyPort.defaultValue as int,
+      username:
+          p.getString(PrefsKeys.proxyUsername.key) ??
+          PrefsKeys.proxyUsername.defaultValue as String,
+      password:
+          p.getString(PrefsKeys.proxyPassword.key) ??
+          PrefsKeys.proxyPassword.defaultValue as String,
+    );
   }
 
   // 语言设置
@@ -126,5 +163,6 @@ class Prefs {
     await setAutoUpdate(PrefsKeys.autoUpdate.defaultValue as bool);
     await setUseOldVersion(PrefsKeys.useOldVersion.defaultValue as bool);
     await setAppAutoUpdate(PrefsKeys.appAutoUpdate.defaultValue as bool);
+    await setProxyConfig(const ProxyConfig());
   }
 }

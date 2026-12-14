@@ -5,6 +5,7 @@ import 'package:misora_note/core/db/database.dart';
 import 'package:misora_note/core/db/general.dart';
 import 'package:misora_note/core/db/model.dart';
 import 'package:misora_note/core/di/di_parameter.dart';
+import 'package:misora_note/core/network/proxy.dart';
 import 'package:misora_note/features/component/base.dart';
 import 'package:misora_note/features/component/image.dart';
 import 'package:misora_note/features/component/skill/skill_info.dart';
@@ -543,6 +544,24 @@ class AppAutoUpdateNotifier extends AsyncNotifier<bool> {
   }
 }
 
+class ProxyConfigNotifier extends AsyncNotifier<ProxyConfig> {
+  @override
+  Future<ProxyConfig> build() async {
+    final config = await Prefs.proxyConfig();
+    ProxySettings.update(config);
+    return config;
+  }
+
+  Future<void> set(ProxyConfig config) async {
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() async {
+      await Prefs.setProxyConfig(config);
+      ProxySettings.update(config);
+      return config;
+    });
+  }
+}
+
 // 用户偏好设置 Provider
 final languageProvider = AsyncNotifierProvider<LanguageNotifier, Language>(() {
   return LanguageNotifier();
@@ -583,8 +602,14 @@ final appAutoUpdateProvider =
       return AppAutoUpdateNotifier();
     });
 
+final proxyConfigProvider =
+    AsyncNotifierProvider<ProxyConfigNotifier, ProxyConfig>(() {
+      return ProxyConfigNotifier();
+    });
+
 final resetPrefsProvider = Provider<Future<void>>((ref) async {
   await Prefs.resetToDefaults();
+  ProxySettings.update(const ProxyConfig());
   ref.invalidate(themeModeProvider);
   ref.invalidate(themeSeedColorProvider);
   ref.invalidate(languageProvider);
@@ -592,4 +617,5 @@ final resetPrefsProvider = Provider<Future<void>>((ref) async {
   ref.invalidate(databaseAutoUpdateProvider);
   ref.invalidate(useOldVersionProvider);
   ref.invalidate(appAutoUpdateProvider);
+  ref.invalidate(proxyConfigProvider);
 });
